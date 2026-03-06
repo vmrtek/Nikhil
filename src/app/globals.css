@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --accent-cyan: #22d3ee;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-surface-950 text-slate-100 antialiased;
+  background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34, 211, 238, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(16, 185, 129, 0.06), transparent);
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-emerald-400 to-cyan-400;
+  background-size: 200% auto;
+  animation: gradient 4s ease infinite;
+}
+
+@keyframes gradient {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:border-cyan-500/40 hover:shadow-lg hover:shadow-cyan-500/10 hover:-translate-y-0.5;
+}
+
+.grid-bg {
+  background-image: linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Home: payment/banking domain – transaction flow, reliability, data pipelines */
+.home-bg {
+  background-color: #0c1222;
+  background-image:
+    /* Soft radial glow (control center / hub) */
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(34, 211, 238, 0.06), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 80% 60%, rgba(16, 185, 129, 0.04), transparent 45%),
+    radial-gradient(ellipse 40% 30% at 20% 80%, rgba(34, 211, 238, 0.03), transparent 40%),
+    /* Horizontal “transaction flow” lines */
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(34, 211, 238, 0.02) 2px,
+      rgba(34, 211, 238, 0.02) 3px
+    ),
+    /* Vertical grid (routing / pipeline) */
+    linear-gradient(90deg, rgba(34, 211, 238, 0.025) 1px, transparent 1px),
+    linear-gradient(rgba(34, 211, 238, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 64px, 64px 64px, 64px 64px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+}
